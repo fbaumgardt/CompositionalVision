@@ -1,4 +1,9 @@
+# MacOS
 .DS_Store
+
+# Model data and image sets
+models/*/
+data/*/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
