@@ -1,0 +1,41 @@
+[project]
+name = "compviz"
+version = "0.1.0"
+description = "Bayesian/CNN Hybrid Model of Compositional Object Perception"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch",
+    "torchvision",
+    "matplotlib",
+    "tqdm",
+    "scipy",
+    "opencv-python",
+    "jupyterlab",
+    "datasets>=4.8.5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "scipy-stubs~=1.17.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true  # Only use this index when we explicitly ask for it
+
+[tool.uv.sources]
+# Use the CUDA index only on Linux/Windows.
+# On macOS, uv will default to PyPI (which has the MPS-compatible wheel).
+torch = [
+  { index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+torchvision = [
+  { index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]

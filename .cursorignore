@@ -1,0 +1,9 @@
+.idea/
+.ipynb_checkpoints/
+.venv/
+background_images/
+demo/
+uv.lock
+data/*/
+models/*/
+AGENTS.bak
