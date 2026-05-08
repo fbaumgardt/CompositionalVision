@@ -247,12 +247,12 @@ def imgLoader(img_path,mask_path,bool_resize_images=True,bool_square_images=Fals
 	input_image = Image.open(img_path)
 	if bool_resize_images:
 		if bool_square_images:
-			input_image.resize((224,224),Image.ANTIALIAS)
+			input_image.resize((224,224),Image.Resampling.LANCZOS)
 		else:
 			sz=input_image.size
 			min_size = np.min(sz)
 			if min_size!=224:
-				input_image = input_image.resize((np.asarray(sz) * (224 / min_size)).astype(int),Image.ANTIALIAS)
+				input_image = input_image.resize((np.asarray(sz) * (224 / min_size)).astype(int),Image.Resampling.LANCZOS)
 	preprocess =  transforms.Compose([transforms.ToTensor(),transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])])
 	img = preprocess(input_image)
 

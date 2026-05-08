@@ -1,0 +1,14 @@
+# MacOS
+.DS_Store
+
+# Python and IDE files
+__pycache__/
+.idea/
+
+# Retired files
+*.bak
+
+# Model data and image sets
+models/*/
+data/*/
+data/*json
