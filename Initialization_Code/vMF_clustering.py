@@ -34,7 +34,7 @@ for ii,data in enumerate(data_loader):
 
 	if imgs_par_cat[label]<img_per_cat:
 		with torch.no_grad():
-			tmp = extractor(input.cuda(device_ids[0]))[0].detach().cpu().numpy()
+			tmp = extractor(input.to(device_ids[0]))[0].detach().cpu().numpy()
 		height, width = tmp.shape[1:3]
 		img = cv2.imread(imgs[ii])
 

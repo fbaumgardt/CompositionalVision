@@ -1,9 +1,9 @@
-import os
+import os, torch
 import torchvision.models as models
 from Code.model import resnet_feature_extractor
 
 # Setup work
-device_ids = [0]
+device_ids = [torch.device("mps")]
 data_path = 'data/'
 model_save_dir = 'models/'
 
@@ -26,7 +26,7 @@ elif nn_type[:6]=='resnet' or nn_type=='resnext' or nn_type=='alexnet':
 	layer = 'last' # 'last','second'
 	extractor=resnet_feature_extractor(nn_type,layer)
 
-extractor.cuda(device_ids[0]).eval()
+extractor.to(device_ids[0]).eval()
 
 init_path = model_save_dir+'init_{}/'.format(nn_type)
 if not os.path.exists(init_path):

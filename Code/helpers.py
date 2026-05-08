@@ -13,7 +13,7 @@ def update_clutter_model(net,device_ids,compnet_type='vmf'):
 	idir = 'background_images/';
 	updated_models = torch.zeros((0,vc_num))
 	if device_ids:
-		updated_models = updated_models.cuda(device_ids[0])
+		updated_models = updated_models.to(device_ids[0])
 
 	if compnet_type=='vmf':
 		occ_types=occ_types_vmf
@@ -26,12 +26,12 @@ def update_clutter_model(net,device_ids,compnet_type='vmf'):
 			files = glob.glob(idir + '*'+occ_type+'.JPEG')
 			clutter_feats = torch.zeros((0,vc_num))
 			if device_ids:
-				clutter_feats=clutter_feats.cuda(device_ids[0])
+				clutter_feats=clutter_feats.to(device_ids[0])
 			for i in range(len(files)):
 				file = files[i]
 				img,_ = imgLoader(file,[[]], bool_resize_images=False,bool_square_images=False)
 				if device_ids:
-					img =img.cuda(device_ids[0])
+					img =img.to(device_ids[0])
 
 				feats 	 = net.activation_layer(net.conv1o1(net.backbone(img.reshape(1,img.shape[0],img.shape[1],img.shape[2]))))[0].transpose(1,2)
 				feats_reshape = torch.reshape(feats, [vc_num, -1]).transpose(0,1)
@@ -50,13 +50,13 @@ def update_clutter_model(net,device_ids,compnet_type='vmf'):
 					nc = 5
 					model = vMFMM(nc, 'k++')
 					model.fit(clutter_feats.cpu().numpy(), 30.0, max_it=150)
-					mean_vec = torch.zeros(nc,clutter_feats.shape[1]).cuda(device_ids[0])
+					mean_vec = torch.zeros(nc,clutter_feats.shape[1]).to(device_ids[0])
 					clust_cnt = torch.zeros(nc)
 					for v in range(model.p.shape[0]):
 						assign = np.argmax(model.p[v])
 						mean_vec[assign] += clutter_feats[v]
 						clust_cnt[assign]+=1
-					mean_vec = (mean_vec.t()/clust_cnt.cuda(device_ids[0])).t()
+					mean_vec = (mean_vec.t()/clust_cnt.to(device_ids[0])).t()
 					updated_models = torch.cat((updated_models, mean_vec))
 
 
@@ -68,7 +68,7 @@ def getVmfKernels(dict_dir, device_id):
 	vc = vc[:, :, np.newaxis, np.newaxis]
 	vc = torch.from_numpy(vc).type(torch.FloatTensor)
 	if device_id:
-		vc = vc.cuda(device_id[0])
+		vc = vc.to(device_id[0])
 	return vc
 
 def getCompositionModel(device_id,mix_model_path,layer,categories,compnet_type='vmf',num_mixtures=4):
@@ -127,7 +127,7 @@ def getCompositionModel(device_id,mix_model_path,layer,categories,compnet_type='
 				mix = F.pad(mix, (diff1, diff2, 0, 0, 0, 0, 0, 0), 'constant', np.log(1 / (1 - 1e-3)))
 		mm = torch.cat((mm,mix),dim=0)
 	if device_id:
-		mm = mm.cuda(device_id[0])
+		mm = mm.to(device_id[0])
 	return mm
 
 def pad_to_size(x, to_size):
