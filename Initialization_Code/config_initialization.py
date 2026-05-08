@@ -6,8 +6,9 @@ from Code.model import resnet_feature_extractor
 device_ids = [torch.device("mps")]
 data_path = 'data/'
 model_save_dir = 'models/'
+model_name = 'compnet'
 
-dataset = 'pascal3d+' # pascal3d+
+dataset = 'coco' # pascal3d+
 nn_type = 'vgg' #vgg, resnet50, resnext, resnet152
 vMF_kappa=30
 vc_num = 512
@@ -28,15 +29,15 @@ elif nn_type[:6]=='resnet' or nn_type=='resnext' or nn_type=='alexnet':
 
 extractor.to(device_ids[0]).eval()
 
-init_path = model_save_dir+'init_{}/'.format(nn_type)
+init_path = model_save_dir+'init/'.format(nn_type)
 if not os.path.exists(init_path):
 	os.makedirs(init_path)
 
-dict_dir = init_path+'dictionary_{}/'.format(nn_type)
+dict_dir = init_path+'dictionary_{}_{}_{}_{}_{}_{}/'.format(model_name,dataset,nn_type,layer,vc_num,vMF_kappa)
 if not os.path.exists(dict_dir):
 	os.makedirs(dict_dir)
 
-sim_dir = init_path+'similarity_{}_{}_{}/'.format(nn_type,layer,dataset)
+sim_dir = init_path+'similarity_{}_{}_{}_{}_{}_{}/'.format(model_name,dataset,nn_type,layer,vc_num,vMF_kappa)
 
 Astride_set = [2, 4, 8, 16, 32]  # stride size
 featDim_set = [64, 128, 256, 512, 512]  # feature dimension

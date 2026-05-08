@@ -72,9 +72,6 @@ loc_set = np.asarray(loc_set).T
 print(feat_set.shape)
 model = vMFMM(vc_num, 'k++')
 model.fit(feat_set, vMF_kappa, max_it=150)
-with open(dict_dir+'dictionary_{}_{}.pickle'.format(layer,vc_num), 'wb') as fh:
-	pickle.dump(model.mu, fh)
-
 
 num = 50
 SORTED_IDX = []
@@ -88,13 +85,22 @@ for vc_i in range(vc_num):
 		tmp.append(iloc)
 	SORTED_LOC.append(tmp)
 
-with open(dict_dir + 'dictionary_{}_{}_p.pickle'.format(layer,vc_num), 'wb') as fh:
+# Export model parameters
+with open(f'{dict_dir}/model_p.pickle', 'wb') as fh:
 	pickle.dump(model.p, fh)
-p = model.p
+
+with open(f'{dict_dir}/model_mu.pickle', 'wb') as fh:
+	pickle.dump(model.mu, fh)
+
+with open(f'{dict_dir}/feature_vec.pickle', 'wb') as fh:
+	pickle.dump(feat_set, fh)
+
+with open(f'{dict_dir}/feature_vars.pickle', 'wb') as fh:
+	pickle.dump(loc_set, fh)
 
 print('save top {0} images for each cluster'.format(num))
 example = [None for vc_i in range(vc_num)]
-out_dir = dict_dir + '/cluster_images_{}_{}/'.format(layer,vc_num)
+out_dir = dict_dir + '/cluster_images/'.format(layer,vc_num)
 if not os.path.exists(out_dir):
 	os.makedirs(out_dir)
 
